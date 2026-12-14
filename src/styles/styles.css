@@ -253,9 +253,8 @@ img { max-width: 100%; }
 .contact-card p { margin: 0; font-size: 18px; }
 
 /* ───────── Футер ───────── */
-.site-footer { border-top: 1px solid var(--line); min-height: 90px; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.site-footer { border-top: 1px solid var(--line); height: 90px; padding: 0 24px; display: flex; align-items: center; justify-content: center; gap: 16px; }
 .site-footer span { font-size: 14px; }
-.site-footer-req { flex-basis: 100%; margin: 0; text-align: center; font-size: 12px; color: var(--muted-2); }
 
 /* ───────── Юридичні сторінки ───────── */
 .legal-doc { padding-top: 140px; }
