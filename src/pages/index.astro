@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import reviewsData from '../data/reviews.json';
 import { locations } from '../data/prices';
 import { buildPriceCategories } from '../lib/abonements';
+import { legal } from '../data/legal';
 import altegioAbonements from '../data/altegio-abonements.json';
 
 const priceCategories = buildPriceCategories(altegioAbonements);
@@ -201,7 +202,8 @@ const starRating = (num) => '★'.repeat(Math.round(num)) + '☆'.repeat(5 - Mat
         </div>
       </div>
     </div>
-    <p class="legal"><a href="https://revatgym.com/oferta">Договір оферти</a> · <a href="https://revatgym.com/polityka-konfidentsijnosti">Політика конфіденційності</a></p>
+    <p class="legal">Оплачені абонементи не повертаються (п. 6.6 <a href="/oferta#refund">Договору оферти</a>), крім випадку, передбаченого п. 8.3.6.</p>
+    <p class="legal"><a href="/oferta">Договір оферти</a> · <a href="/polityka-konfidentsijnosti">Політика конфіденційності</a></p>
   </div>
 </section>
 
@@ -371,6 +373,7 @@ const starRating = (num) => '★'.repeat(Math.round(num)) + '☆'.repeat(5 - Mat
   <a href="https://www.instagram.com/revat_gym" class="icon-btn" aria-label="Instagram REVAT">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
   </a>
+  <p class="site-footer-req">{legal.fop}, РНОКПП {legal.taxId}, {legal.address}, {legal.email}</p>
 </footer>
 
 <script>
