@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/styles.css';
 
 interface Props {
@@ -14,7 +15,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL('/assets/og-image.png', Astro.site);
+const image = new URL('/assets/og-image.jpg', Astro.site);
 ---
 
 <!doctype html>
@@ -45,9 +46,6 @@ const image = new URL('/assets/og-image.png', Astro.site);
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={image}>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,700;1,800;1,900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Google Tag Manager -->
   <script is:inline>
@@ -59,7 +57,7 @@ const image = new URL('/assets/og-image.png', Astro.site);
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/assets/logo-revat.png">
+  <link rel="icon" type="image/png" href="/assets/favicon-revat.png">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
