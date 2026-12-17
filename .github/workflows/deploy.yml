@@ -30,6 +30,7 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_FREE_VISIT_URL: ${{ vars.PUBLIC_FREE_VISIT_URL }}
+          PUBLIC_CABINET_API_URL: ${{ vars.PUBLIC_CABINET_API_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
