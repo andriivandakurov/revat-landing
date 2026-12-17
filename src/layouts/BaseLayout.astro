@@ -58,6 +58,11 @@ const image = new URL('/assets/og-image.jpg', Astro.site);
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/assets/favicon-revat.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Revat Gym">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -65,6 +70,9 @@ const image = new URL('/assets/og-image.jpg', Astro.site);
   <slot />
 
   <script src="/main.js" defer></script>
+  <script is:inline>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  </script>
 </body>
 </html>
 

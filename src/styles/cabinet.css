@@ -167,9 +167,10 @@
 }
 
 @media (min-width: 900px) {
-  .cab-login { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-8) var(--space-9); min-height: calc(100vh - var(--header-h)); }
+  .cab-login { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-8) var(--space-5); min-height: calc(100vh - var(--header-h)); max-width: var(--container); margin: 0 auto; } /* same container and gutter as the header */
   .cab-login-hero { padding: 0; max-width: 520px; }
   .cab-login-title { font-size: 56px; }
+  .cab .cab-login-title { margin-bottom: var(--space-6); } /* more room between the title and the list on desktop */
   .cab-sheet { margin-top: 0; border-radius: 20px; width: 100%; max-width: 460px; padding: var(--space-7); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
   /* desktop: black to the left of the site container (the sidebar continues into it), cream to the right */
   .cab[data-view="app"] { background: linear-gradient(to right, var(--black) calc(50% - var(--container) / 2), var(--cream) calc(50% - var(--container) / 2)); }
