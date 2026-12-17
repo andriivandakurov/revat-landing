@@ -4,6 +4,7 @@ import reviewsData from '../data/reviews.json';
 import { locations } from '../data/prices';
 import { buildPriceCategories } from '../lib/abonements';
 import altegioAbonements from '../data/altegio-abonements.json';
+import SiteHeader from '../components/SiteHeader.astro';
 
 const priceCategories = buildPriceCategories(altegioAbonements);
 
@@ -13,7 +14,7 @@ const gymSchema = (name: string, street: string, postalCode: string, geo: { lati
   '@type': 'SportsActivityLocation',
   name,
   url: 'https://revatgym.com/',
-  image: 'https://revatgym.com/assets/og-image.png',
+  image: 'https://revatgym.com/assets/og-image.jpg',
   address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: 'Львів', postalCode, addressCountry: 'UA' },
   geo: { '@type': 'GeoCoordinates', ...geo },
   openingHoursSpecification: hours,
@@ -31,32 +32,11 @@ const starRating = (num) => '★'.repeat(Math.round(num)) + '☆'.repeat(5 - Mat
 ---
 
 <BaseLayout>
-<!-- ═════════ ПЕРШИЙ ЕКРАН: шапка + hero, мазок пензля на фоні ═════════ -->
+<!-- ═════════ ПЕРШИЙ ЕКРАН: шапка + hero ═════════ -->
 <div class="first-screen">
   <div class="brush" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container header-in">
-      <a href="#top" class="logo" aria-label="REVAT — на початок"><img src="/assets/logo-revat.png" alt="REVAT Lviv"></a>
-      <nav class="nav" id="main-nav" aria-label="Головне меню">
-        <a href="#classes">Тренування</a>
-        <a href="#price">Абонементи</a>
-        <a href="#schedule">Розклад</a>
-        <a href="#coaches">Тренери</a>
-        <a href="#reviews">Відгуки</a>
-        <a href="#contacts">Контакти</a>
-      </nav>
-      <div class="header-actions">
-        <a href="https://www.instagram.com/revat_gym" class="icon-btn" aria-label="Instagram REVAT">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
-        </a>
-        <a href="#price" class="header-buy">Купити абонемент</a>
-        <button type="button" class="icon-btn burger" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">
-          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
+  <SiteHeader />
 
   <section class="hero" id="top">
     <div class="container hero-in">
@@ -420,21 +400,6 @@ const starRating = (num) => '★'.repeat(Math.round(num)) + '☆'.repeat(5 - Mat
       visitDate.min = toLocalDate(today);
       visitDate.max = toLocalDate(inWeek);
     }
-
-    // Mobile menu: toggle the nav and keep aria-expanded in sync
-    const burger = document.querySelector('.burger');
-    const mainNav = document.getElementById('main-nav');
-    burger?.addEventListener('click', () => {
-      const open = mainNav.classList.toggle('open');
-      burger.setAttribute('aria-expanded', String(open));
-    });
-    // Close the menu when a link is chosen
-    mainNav?.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        burger?.setAttribute('aria-expanded', 'false');
-      });
-    });
 
     // Trial form location: buttons write their value into the hidden field
     const trialLocationBtns = document.querySelectorAll('[data-trial-location]');
