@@ -197,3 +197,8 @@
   .cab-modal-box { border-radius: 20px; max-height: none; padding: var(--space-6); }
   .cab-how-steps { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* header client menu: only for a signed-in client */
+.header-user { display: none; }
+html[data-session="in"] .header-user { display: block; }
+html[data-session="in"] .header-cabinet--guest { display: none; }

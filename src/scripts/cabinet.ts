@@ -191,6 +191,7 @@
 
     const showLogin = () => {
       cabEl.removeAttribute('data-view');
+      document.documentElement.removeAttribute('data-session');
       appEl.hidden = true;
       loginEl.hidden = false;
       codeStep.hidden = true;
@@ -199,6 +200,7 @@
 
     const showApp = (email) => {
       cabEl.dataset.view = 'app';
+      document.documentElement.dataset.session = 'in';
       loginEl.hidden = true;
       appEl.hidden = false;
       $('cab-email-view').textContent = email;
