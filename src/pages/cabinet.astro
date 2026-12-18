@@ -11,7 +11,7 @@ const apiUrl = import.meta.env.PUBLIC_CABINET_API_URL ?? '';
     <!-- Runs before first paint: a stored session shows the app shell instead of the login screen -->
     <script is:inline>
       try {
-        if (sessionStorage.getItem('revat-cabinet-token')) {
+        if (localStorage.getItem('revat-cabinet-token')) {
           document.getElementById('cab').dataset.view = 'app';
           document.documentElement.dataset.session = 'in';
         }
