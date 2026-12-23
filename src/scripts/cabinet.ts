@@ -332,13 +332,23 @@
       return res.ok;
     };
 
+    // Enabled and disabled look different on purpose: red "enable" call to action, dark "on" state
     const setPushState = (on, text = '') => {
       pushBtn.textContent = on ? 'Вимкнути push-сповіщення' : 'Увімкнути push-сповіщення';
+      pushBtn.classList.toggle('is-on', on);
+      pushBtn.classList.toggle('btn--red', !on);
+      pushBtn.setAttribute('aria-pressed', String(on));
       pushStatus.textContent = text;
     };
 
+    const setPushLoading = (loading) => {
+      pushBtn.classList.toggle('is-loading', loading);
+      pushBtn.disabled = loading;
+      pushBtn.setAttribute('aria-busy', String(loading));
+    };
+
     const togglePush = async () => {
-      pushBtn.disabled = true;
+      setPushLoading(true);
       try {
         const reg = await navigator.serviceWorker.ready;
         const existing = await reg.pushManager.getSubscription();
@@ -363,16 +373,18 @@
       } catch {
         setPushState(false, 'Не вдалося змінити налаштування.');
       } finally {
-        pushBtn.disabled = false;
+        setPushLoading(false);
       }
     };
 
     if (pushSupported) {
       pushEl.hidden = false;
+      setPushLoading(true);
       navigator.serviceWorker.ready
         .then((reg) => reg.pushManager.getSubscription())
         .then((sub) => setPushState(Boolean(sub)))
-        .catch(() => { pushEl.hidden = true; });
+        .catch(() => { pushEl.hidden = true; })
+        .finally(() => setPushLoading(false));
       pushBtn.addEventListener('click', togglePush);
     }
 

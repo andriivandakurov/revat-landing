@@ -173,7 +173,7 @@ const vapidKey = import.meta.env.PUBLIC_VAPID_PUBLIC_KEY ?? '';
         <section class="cab-notify" id="cab-notify" hidden>
           <h2 class="h3">Сповіщення</h2>
           <p class="cab-sub">Нагадаємо про закінчення абонемента за 3 і 1 день. Лист приходить на пошту завжди, а push — якщо дозволите його в браузері.</p>
-          <button type="button" class="btn" id="cab-push-toggle">Увімкнути push-сповіщення</button>
+          <button type="button" class="btn btn--red cab-push-toggle" id="cab-push-toggle" aria-pressed="false">Увімкнути push-сповіщення</button>
           <p class="form-status" id="cab-push-status" role="status" aria-live="polite"></p>
         </section>
 
