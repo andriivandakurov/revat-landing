@@ -310,6 +310,72 @@
       cardsEl.replaceChildren();
       showLogin();
     };
+    // Push for abonement expiry notices (optional; email is always sent)
+    const vapidKey = cabEl?.dataset.vapidKey ?? '';
+    const pushEl = $('cab-notify');
+    const pushBtn = $('cab-push-toggle');
+    const pushStatus = $('cab-push-status');
+    const pushSupported = Boolean(vapidKey) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+
+    const urlBase64ToUint8Array = (base64) => {
+      const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+      const raw = atob(padded.replace(/-/g, '+').replace(/_/g, '/'));
+      return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+    };
+
+    const pushRequest = async (method, body) => {
+      const res = await fetch(`${apiUrl}/cabinet-api/me/push-subscription`, {
+        method,
+        headers: { Authorization: `Bearer ${store.get(TOKEN_KEY)}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      return res.ok;
+    };
+
+    const setPushState = (on, text = '') => {
+      pushBtn.textContent = on ? 'Вимкнути push-сповіщення' : 'Увімкнути push-сповіщення';
+      pushStatus.textContent = text;
+    };
+
+    const togglePush = async () => {
+      pushBtn.disabled = true;
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const existing = await reg.pushManager.getSubscription();
+        if (existing) {
+          await pushRequest('DELETE', { endpoint: existing.endpoint });
+          await existing.unsubscribe();
+          setPushState(false, 'Push-сповіщення вимкнено.');
+          return;
+        }
+        if ((await Notification.requestPermission()) !== 'granted') {
+          setPushState(false, 'Дозвіл на сповіщення не надано.');
+          return;
+        }
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(vapidKey) });
+        const json = sub.toJSON();
+        if (!(await pushRequest('POST', { endpoint: json.endpoint, keys: json.keys }))) {
+          await sub.unsubscribe();
+          setPushState(false, 'Не вдалося увімкнути. Спробуйте пізніше.');
+          return;
+        }
+        setPushState(true, 'Push-сповіщення увімкнено.');
+      } catch {
+        setPushState(false, 'Не вдалося змінити налаштування.');
+      } finally {
+        pushBtn.disabled = false;
+      }
+    };
+
+    if (pushSupported) {
+      pushEl.hidden = false;
+      navigator.serviceWorker.ready
+        .then((reg) => reg.pushManager.getSubscription())
+        .then((sub) => setPushState(Boolean(sub)))
+        .catch(() => { pushEl.hidden = true; });
+      pushBtn.addEventListener('click', togglePush);
+    }
+
     $('cab-logout').addEventListener('click', logout);
     document.querySelectorAll('[data-logout]').forEach((btn) => btn.addEventListener('click', logout));
 

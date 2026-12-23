@@ -4,10 +4,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 
 const apiUrl = import.meta.env.PUBLIC_CABINET_API_URL ?? '';
+// Public half of the VAPID key pair; the private half lives only on the tracker server
+const vapidKey = import.meta.env.PUBLIC_VAPID_PUBLIC_KEY ?? '';
 ---
 
 <BaseLayout title="Кабінет клієнта — REVAT" description="Кабінет клієнта REVAT: абонементи та заморозка." noindex={true}>
-  <div class="cab" id="cab" data-api-url={apiUrl}>
+  <div class="cab" id="cab" data-api-url={apiUrl} data-vapid-key={vapidKey}>
     <!-- Runs before first paint: a stored session shows the app shell instead of the login screen -->
     <script is:inline>
       try {
@@ -167,6 +169,13 @@ const apiUrl = import.meta.env.PUBLIC_CABINET_API_URL ?? '';
             <p>Ці дані взяті з твоєї картки клієнта в залі, тут їх змінити не можна. Якщо щось змінилось — напиши нам в <a href="https://www.instagram.com/revat_gym" target="_blank" rel="noopener">Instagram</a>.</p>
           </div>
         </div>
+
+        <section class="cab-notify" id="cab-notify" hidden>
+          <h2 class="h3">Сповіщення</h2>
+          <p class="cab-sub">Нагадаємо про закінчення абонемента за 3 і 1 день. Лист приходить на пошту завжди, а push — якщо дозволите його в браузері.</p>
+          <button type="button" class="btn" id="cab-push-toggle">Увімкнути push-сповіщення</button>
+          <p class="form-status" id="cab-push-status" role="status" aria-live="polite"></p>
+        </section>
 
         <button type="button" class="cab-profile-logout" data-logout>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
