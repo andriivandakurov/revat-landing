@@ -19,11 +19,11 @@
     let freezeTarget = null;
     let freezeMax = 1;
 
-    // sessionStorage can throw in private windows or with blocked storage
+    // localStorage keeps the login across browser restarts; it can throw in private windows or with blocked storage
     const store = {
-      get: (key) => { try { return sessionStorage.getItem(key); } catch { return null; } },
-      set: (key, value) => { try { sessionStorage.setItem(key, value); } catch { /* not persisted */ } },
-      del: (key) => { try { sessionStorage.removeItem(key); } catch { /* nothing to clear */ } },
+      get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
+      set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* not persisted */ } },
+      del: (key) => { try { localStorage.removeItem(key); } catch { /* nothing to clear */ } },
     };
 
     const setStatus = (form, message, isError = false) => {
