@@ -146,8 +146,9 @@ html:has(#cab) { overscroll-behavior-y: contain; }
 .cab-step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--cream); color: var(--red-dark); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
 
 /* Bottom nav (mobile) */
-.cab-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: 68px; display: flex; background: var(--white); border-top: 1px solid var(--line-light); }
-.cab-bottom-link { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); font-size: 12px; font-weight: 700; color: var(--muted-on-light); text-decoration: none; }
+/* Own compositing layer: in the iOS home-screen app the fixed bar lost its icon after scrolling. touch-action makes taps register at once */
+.cab-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: 68px; display: flex; background: var(--white); border-top: 1px solid var(--line-light); transform: translateZ(0); -webkit-backface-visibility: hidden; }
+.cab-bottom-link { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); font-size: 12px; font-weight: 700; color: var(--muted-on-light); text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .cab-bottom-link.is-active { color: var(--red); }
 .cab-bottom-link.is-disabled { opacity: 0.5; }
 
