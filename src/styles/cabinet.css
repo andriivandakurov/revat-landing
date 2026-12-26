@@ -4,10 +4,12 @@
 .cab [hidden] { display: none !important; }
 /* Pull to refresh: the page itself must not bounce, the script draws the indicator */
 html:has(#cab) { overscroll-behavior-y: contain; }
-.cab-ptr { position: fixed; top: var(--header-h); left: 50%; z-index: 40; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 1px solid var(--line-light); display: flex; align-items: center; justify-content: center; transform: translate(-50%, -48px); pointer-events: none; }
-.cab-ptr-spin { width: 20px; height: 20px; border: 2px solid var(--line-light); border-top-color: var(--red); border-radius: 50%; }
-.cab-ptr.is-loading .cab-ptr-spin { animation: cab-spin 0.8s linear infinite; }
-@keyframes cab-spin { to { transform: rotate(360deg); } }
+.cab-ptr { position: fixed; top: var(--header-h); left: 50%; z-index: 40; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -48px); pointer-events: none; }
+/* iOS-style spinner: 12 ticks that fade in turn */
+.cab-ptr-spin { position: relative; width: 22px; height: 22px; }
+.cab-ptr-spin i { position: absolute; left: 50%; top: 50%; width: 2.5px; height: 6px; margin: -3px 0 0 -1.25px; border-radius: 2px; background: #8e8e93; transform: rotate(var(--a)) translateY(-8px); opacity: 0.25; }
+.cab-ptr.is-loading .cab-ptr-spin i { animation: cab-ptr-fade 1s linear infinite; animation-delay: var(--d); }
+@keyframes cab-ptr-fade { 0% { opacity: 1; } 100% { opacity: 0.25; } }
 /* Pre-paint view state set by the inline script; the app shell is hidden unless a session exists */
 .cab:not([data-view="app"]) #cab-app { display: none; }
 .cab[data-view="app"] #cab-login { display: none; }
