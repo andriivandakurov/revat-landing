@@ -607,6 +607,53 @@
       }
     });
 
+    // Pull to refresh: dragging down from the top reloads the open section in place.
+    // Native pull-to-refresh does not exist in the iOS home-screen app, so this is done here.
+    const ptr = $('cab-ptr');
+    const PULL_MAX = 110;
+    const PULL_TRIGGER = 70;
+    let pullStartY = null;
+    let pullDist = 0;
+    let refreshing = false;
+
+    const refreshActive = () => {
+      if (!$('visits').hidden) return loadVisits();
+      if (!$('profile').hidden) return loadProfile();
+      return loadAbonements();
+    };
+    const setPullDistance = (dist) => {
+      ptr.hidden = dist === 0;
+      ptr.style.transform = `translate(-50%, ${dist - 48}px)`;
+    };
+
+    document.addEventListener('touchstart', (event) => {
+      if (window.scrollY > 0 || refreshing || !store.get(TOKEN_KEY)) return;
+      pullStartY = event.touches[0].clientY;
+      pullDist = 0;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (event) => {
+      if (pullStartY === null) return;
+      pullDist = Math.max(0, Math.min(PULL_MAX, event.touches[0].clientY - pullStartY));
+      setPullDistance(pullDist);
+    }, { passive: true });
+
+    document.addEventListener('touchend', async () => {
+      if (pullStartY === null) return;
+      pullStartY = null;
+      if (pullDist < PULL_TRIGGER) return setPullDistance(0);
+      refreshing = true;
+      ptr.classList.add('is-loading');
+      setPullDistance(PULL_TRIGGER);
+      try {
+        await refreshActive();
+      } finally {
+        refreshing = false;
+        ptr.classList.remove('is-loading');
+        setPullDistance(0);
+      }
+    });
+
     if (!apiUrl) {
       $('cab-config').hidden = false;
       emailStep.hidden = true;

@@ -2,6 +2,12 @@
 .cab { min-height: 100vh; background: var(--black); padding-top: var(--header-h); }
 .cab[data-view="app"] { background: var(--cream); } /* same background as the content block outside the container */
 .cab [hidden] { display: none !important; }
+/* Pull to refresh: the page itself must not bounce, the script draws the indicator */
+html:has(#cab) { overscroll-behavior-y: contain; }
+.cab-ptr { position: fixed; top: var(--header-h); left: 50%; z-index: 40; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 1px solid var(--line-light); display: flex; align-items: center; justify-content: center; transform: translate(-50%, -48px); pointer-events: none; }
+.cab-ptr-spin { width: 20px; height: 20px; border: 2px solid var(--line-light); border-top-color: var(--red); border-radius: 50%; }
+.cab-ptr.is-loading .cab-ptr-spin { animation: cab-spin 0.8s linear infinite; }
+@keyframes cab-spin { to { transform: rotate(360deg); } }
 /* Pre-paint view state set by the inline script; the app shell is hidden unless a session exists */
 .cab:not([data-view="app"]) #cab-app { display: none; }
 .cab[data-view="app"] #cab-login { display: none; }
